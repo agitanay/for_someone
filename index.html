@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARCHAN</title>
+    <style>
+        /* Import Font Mewah */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000; /* Hitam Pekat untuk kemewahan */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Latar Belakang Halus */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            transition: all 1.5s cubic-bezier(0.23, 1, 0.32, 1); /* Transisi sangat halus */
+            position: absolute;
+        }
+
+        /* --- HALAMAN 1: GERBANG AWAL (The Gate) --- */
+        #page1 {
+            opacity: 1;
+            z-index: 2;
+            transform: scale(1);
+        }
+
+        .initials {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 15vw, 8rem);
+            color: #d4af37; /* Emas */
+            font-weight: 700;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-enter {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.5s;
+            border-radius: 0; /* Kotak tegas */
+            margin-top: 30px;
+        }
+
+        .btn-enter:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        /* --- HALAMAN 2: UCAPAN UTAMA (The Reveal) --- */
+        #page2 {
+            display: none;
+            opacity: 0;
+            z-index: 1;
+            transform: translateY(50px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: clamp(30px, 5vw, 60px);
+            border-radius: 0; /* Kotak tegas */
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        /* Bingkai Emas Tipis Di Sekitar Kartu */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+        .photo-frame {
+            width: clamp(160px, 35vw, 220px);
+            height: clamp(220px, 50vw, 300px);
+            margin: 0 auto 30px auto;
+            border: 1px solid #d4af37; /* Bingkai Emas Tipis */
+            padding: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            position: relative;
+            background: #000;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .hbd-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #d4af37;
+            letter-spacing: 6px;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        /* Nama Kak Marhani Hidayat */
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: #ffffff;
+            margin: 10px 0 20px 0;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            display: block;
+        }
+
+        .wishes {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 2;
+            color: #e0e0e0;
+            font-style: italic;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .salute {
+            margin-top: 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        /* Animasi Reveal */
+        .show-page2 {
+            display: block !important;
+            animation: fadeUpReveal 2s forwards;
+        }
+
+        @keyframes fadeUpReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <audio id="lagu" loop>
+        <source src="ssstik.io_1773299307647.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="container">
+        <div class="initials">MH</div>
+        <p style="letter-spacing: 5px; font-size: 0.8rem; color: #fff; text-transform: uppercase;">A Tribute To A Leader</p>
+        <button class="btn-enter" onclick="reveal()">open</button>
+    </div>
+
+    <div id="page2" class="container">
+        <div class="card">
+            
+            <div class="photo-frame">
+                <img src="Capture.PNG" alt="Kak Marhani Hidayat">
+            </div>
+
+            <h1 class="hbd-title">SELAMAT ULANG TAHUN</h1>
+            
+            <span class="name">Kak Marhani Hidayat</span>
+
+            <p class="wishes">
+                "Di hari yang istimewa ini, semoga setiap langkah Kakak diterangi keberkahan, 
+                setiap doamu dijawab dengan indah, dan setiap detik dalam hidupmu 
+                dipenuhi dengan kebahagiaan yang tak terbatas."
+            </p>
+            
+            <div class="salute">gita.</div>
+        </div>
+    </div>
+
+    <script>
+        function reveal() {
+            // 1. Putar lagu
+            const lagu = document.getElementById('lagu');
+            lagu.play().catch(e => console.log("Audio play failed"));
+
+            // 2. Transisi Halaman
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+
+            // Hilangkan Halaman 1 perlahan
+            p1.style.opacity = '0';
+            p1.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                p1.style.display = 'none';
+                p2.classList.add('show-page2');
+            }, 1000); // Waktu transisi 1 detik
+        }
+    </script>
+</body>
+</html>
